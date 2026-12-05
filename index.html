@@ -3,107 +3,136 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trailhead Outfitters — Proof Sentinel Demo Store</title>
-<meta name="description" content="Outdoor gear storefront used as the live demo target for Proof Sentinel.">
+<title>Marketly — Proof Sentinel Demo Store</title>
+<meta name="description" content="Everything-store demo storefront used as the live target for Proof Sentinel.">
 <style>
   :root {
-    --bg: #0b0f17; --panel: #121926; --panel-2: #0f1522; --line: #1c2433;
-    --text: #e6e9ef; --text-2: #9aa4b8; --text-3: #6b7489;
-    --accent: #3ddc84; --accent-2: #ffb547; --danger: #ff6868;
+    --navy: #131921; --navy-2: #232f3e; --navy-3: #37475a;
+    --orange: #febd69; --orange-2: #f3a847;
+    --bg: #eaeded; --card: #ffffff; --line: #d5d9d9;
+    --text: #0f1111; --text-2: #565959; --link: #007185;
+    --price: #b12704; --good: #007600; --yellow: #ffd814; --yellow-2: #f7ca00;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--text); }
+  body { margin: 0; font-family: "Amazon Ember", Arial, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
   a { color: inherit; text-decoration: none; }
-  img, svg { display: block; }
+  button { font-family: inherit; }
 
-  /* ── Top banner ── */
-  .announce { background: var(--accent); color: #06130c; text-align: center; font-size: 13px; font-weight: 600; padding: 7px 10px; }
+  /* ── Top bar ── */
+  .topbar { background: var(--navy); color: #fff; display: flex; align-items: stretch; padding: 0 8px; gap: 4px; }
+  .tb-item { display: flex; align-items: center; gap: 6px; padding: 0 10px; cursor: pointer; border: 1px solid transparent; white-space: nowrap; }
+  .tb-item:hover { border-color: #fff; }
+  .logo { font-size: 22px; font-weight: 700; padding: 10px 10px 10px 4px; letter-spacing: -0.5px; }
+  .logo span { color: var(--orange); }
+  .deliver .small { font-size: 11px; color: #ccc; }
+  .deliver .main { font-weight: 700; font-size: 13.5px; }
 
-  /* ── Nav ── */
-  header.nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(8px); background: rgba(11,15,23,0.85); border-bottom: 1px solid var(--line); }
-  .nav-inner { max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; gap: 28px; }
-  .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; white-space: nowrap; }
-  .logo .mark { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), #1f9d58); display: flex; align-items: center; justify-content: center; font-size: 15px; }
-  nav.links { display: flex; gap: 22px; flex: 1; font-size: 14px; color: var(--text-2); }
-  nav.links a:hover { color: var(--text); }
-  .nav-right { display: flex; align-items: center; gap: 16px; }
-  .status-pill { font-size: 12px; padding: 5px 11px; border-radius: 999px; background: #0f2e1d; color: var(--accent); display: flex; align-items: center; gap: 6px; }
-  .status-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(61,220,132,0.25); }
-  .cart-btn { position: relative; width: 38px; height: 38px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; }
-  .cart-count { position: absolute; top: -6px; right: -6px; background: var(--accent-2); color: #241a04; font-size: 11px; font-weight: 700; min-width: 18px; height: 18px; border-radius: 999px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+  .searchbar { flex: 1; display: flex; align-items: center; min-width: 160px; border-radius: 4px; overflow: hidden; height: 40px; align-self: center; }
+  .searchbar select { background: #f3f3f3; border: none; font-size: 12px; padding: 0 8px; height: 100%; border-right: 1px solid #ccc; color: #555; }
+  .searchbar input { flex: 1; border: none; padding: 0 10px; font-size: 15px; height: 100%; min-width: 0; }
+  .searchbar button { width: 45px; background: var(--orange); border: none; height: 100%; cursor: pointer; font-size: 18px; }
+  .searchbar button:hover { background: var(--orange-2); }
+
+  .account .small { font-size: 11px; }
+  .account .main { font-weight: 700; font-size: 13.5px; }
+  .cart-item { display: flex; align-items: center; gap: 4px; position: relative; }
+  .cart-count { color: var(--orange); font-weight: 700; font-size: 18px; margin-top: 10px; margin-right: 2px; }
+  .cart-label { font-weight: 700; font-size: 13.5px; align-self: center; margin-top: 2px; }
+
+  /* ── Secondary nav ── */
+  .navbar { background: var(--navy-2); color: #fff; display: flex; align-items: center; gap: 2px; padding: 0 10px; font-size: 13px; height: 39px; overflow-x: auto; }
+  .navbar .nav-link { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid transparent; cursor: pointer; white-space: nowrap; }
+  .navbar .nav-link:hover { border-color: #fff; }
+  .navbar .all { font-weight: 700; }
+  .navbar .deal { margin-left: auto; color: var(--orange); font-weight: 700; }
 
   /* ── Hero ── */
-  .hero { max-width: 1120px; margin: 0 auto; padding: 64px 24px 48px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
-  .hero h1 { font-size: 42px; line-height: 1.12; margin: 0 0 16px; letter-spacing: -0.5px; }
-  .hero h1 span { color: var(--accent); }
-  .hero p { color: var(--text-2); font-size: 16px; line-height: 1.6; margin: 0 0 26px; max-width: 460px; }
-  .hero-ctas { display: flex; gap: 12px; }
-  .btn { border: none; cursor: pointer; font-weight: 600; font-size: 14px; padding: 13px 22px; border-radius: 10px; }
-  .btn-primary { background: var(--accent); color: #06130c; }
-  .btn-primary:hover { filter: brightness(1.08); }
-  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
-  .btn-ghost:hover { border-color: var(--text-3); }
-  .hero-art { height: 320px; border-radius: 20px; position: relative; overflow: hidden; background: radial-gradient(circle at 30% 20%, #244a35, #0b0f17 70%); border: 1px solid var(--line); }
-  .hero-art .blob { position: absolute; border-radius: 50%; filter: blur(2px); opacity: .85; }
-  .hero-stats { display: flex; gap: 28px; margin-top: 28px; }
-  .hero-stats div b { display: block; font-size: 20px; }
-  .hero-stats div span { font-size: 12px; color: var(--text-3); }
+  .hero { position: relative; background: linear-gradient(180deg, #37475a 0%, #37475a 55%, var(--bg) 100%); padding-bottom: 60px; }
+  .hero-inner { max-width: 1500px; margin: 0 auto; padding: 24px 24px 0; text-align: center; }
+  .hero-banner { background: linear-gradient(135deg, #1a2634, #2c3e50 60%, #febd69 140%); border-radius: 6px; height: 260px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .hero-banner h1 { color: #fff; font-size: 34px; margin: 0 0 6px; }
+  .hero-banner p { color: #e8e8e8; font-size: 15px; margin: 0; }
+  .hero-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+  .hero-dots span { width: 7px; height: 7px; border-radius: 50%; background: #c7c7c7; }
+  .hero-dots span:first-child { background: var(--text-2); }
 
-  /* ── Trust strip ── */
-  .trust { max-width: 1120px; margin: 0 auto; padding: 18px 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .trust-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-2); }
-  .trust-item .ico { font-size: 18px; }
+  /* ── Content cards overlapping hero ── */
+  .cards-row { max-width: 1500px; margin: -140px auto 0; padding: 0 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; position: relative; z-index: 2; }
+  .mini-card { background: var(--card); border-radius: 4px; padding: 18px 18px 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+  .mini-card h3 { font-size: 17px; margin: 0 0 12px; }
+  .mini-card .thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .mini-card .thumb { height: 86px; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  .mini-card a.more { font-size: 13px; color: var(--link); }
 
-  /* ── Section heading ── */
-  .section { max-width: 1120px; margin: 0 auto; padding: 56px 24px 16px; }
-  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px; }
-  .section-head h2 { font-size: 24px; margin: 0; }
-  .section-head a { font-size: 13px; color: var(--accent); }
-  .pills { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
-  .pill { font-size: 13px; padding: 7px 14px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--text-2); cursor: pointer; }
-  .pill.active { background: var(--accent); color: #06130c; border-color: var(--accent); font-weight: 600; }
+  /* ── Deals strip ── */
+  .section { max-width: 1500px; margin: 28px auto 0; padding: 0 24px; }
+  .section-card { background: var(--card); border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.15); padding: 18px 18px 22px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+  .section-head h2 { font-size: 21px; margin: 0; }
+  .section-head a { font-size: 13px; color: var(--link); }
+
+  .deal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+  .deal { border: 1px solid transparent; padding: 8px; border-radius: 4px; cursor: pointer; }
+  .deal:hover { border-color: var(--line); }
+  .deal .thumb { height: 120px; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 46px; margin-bottom: 8px; position: relative; }
+  .deal .deal-badge { position: absolute; top: 0; left: 0; background: var(--price); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 2px 0 8px 0; }
+  .deal .title { font-size: 13px; line-height: 1.35; margin: 0 0 6px; max-height: 2.7em; overflow: hidden; }
+  .deal .price-row { display: flex; align-items: baseline; gap: 6px; }
+  .deal .price-off { color: var(--price); font-weight: 700; font-size: 17px; }
+  .deal .price-off sup { font-size: 10px; }
+  .deal .price-was { color: var(--text-2); font-size: 12px; text-decoration: line-through; }
 
   /* ── Product grid ── */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, border-color .15s; }
-  .card:hover { transform: translateY(-3px); border-color: #2a3650; }
-  .card .thumb { height: 150px; display: flex; align-items: center; justify-content: center; font-size: 44px; position: relative; }
-  .card .badge { position: absolute; top: 10px; left: 10px; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--accent-2); color: #241a04; }
-  .card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-  .card h3 { margin: 0; font-size: 15px; }
-  .card .stars { color: var(--accent-2); font-size: 12px; letter-spacing: 1px; }
-  .card .desc { color: var(--text-3); font-size: 12.5px; margin: 0; }
-  .card .row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
-  .card .price { font-weight: 700; font-size: 16px; }
-  .card .price .old { color: var(--text-3); text-decoration: line-through; font-weight: 400; font-size: 12px; margin-right: 6px; }
-  .add-btn { font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 8px; background: rgba(61,220,132,0.12); color: var(--accent); border: 1px solid rgba(61,220,132,0.3); cursor: pointer; }
-  .add-btn:hover { background: rgba(61,220,132,0.22); }
-  .add-btn.added { background: var(--accent); color: #06130c; }
+  .pills { display: flex; gap: 8px; margin: 18px 0 20px; flex-wrap: wrap; }
+  .pill { font-size: 13px; padding: 6px 14px; border-radius: 16px; background: #fff; border: 1px solid var(--line); color: var(--text-2); cursor: pointer; }
+  .pill.active { background: var(--navy-2); color: #fff; border-color: var(--navy-2); font-weight: 700; }
 
-  /* ── Testimonials ── */
-  .testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .tcard { background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
-  .tcard .stars { color: var(--accent-2); font-size: 13px; margin-bottom: 10px; }
-  .tcard p { color: var(--text-2); font-size: 13.5px; line-height: 1.55; margin: 0 0 14px; }
-  .tcard .who { display: flex; align-items: center; gap: 10px; font-size: 13px; }
-  .tcard .avatar { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg,#2a3650,#1f2a3d); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px; display: flex; flex-direction: column; }
+  .card .thumb { height: 150px; display: flex; align-items: center; justify-content: center; font-size: 50px; border-radius: 4px; margin-bottom: 10px; position: relative; }
+  .card .badge { position: absolute; top: 8px; left: 8px; font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 3px; background: var(--good); color: #fff; }
+  .card h3 { margin: 0 0 4px; font-size: 14px; font-weight: 400; line-height: 1.35; color: var(--link); cursor: pointer; }
+  .card h3:hover { text-decoration: underline; color: #c45500; }
+  .stars { display: flex; align-items: center; gap: 5px; margin-bottom: 4px; }
+  .stars .s { color: var(--orange-2); font-size: 13px; letter-spacing: 1px; }
+  .stars .n { color: var(--link); font-size: 12px; }
+  .card .prime { font-size: 11px; color: var(--text-2); display: flex; align-items: center; gap: 4px; margin-bottom: 6px; }
+  .card .prime b { color: #146eb4; }
+  .card .price-row { display: flex; align-items: baseline; gap: 2px; margin-bottom: 2px; }
+  .card .price-row .cur { font-size: 12px; position: relative; top: -6px; }
+  .card .price-row .amt { font-size: 21px; font-weight: 700; }
+  .card .price-row .frac { font-size: 12px; position: relative; top: -6px; }
+  .card .was { font-size: 12px; color: var(--text-2); text-decoration: line-through; margin-bottom: 8px; }
+  .card .delivery { font-size: 12px; color: var(--text-2); margin-bottom: 10px; }
+  .card .delivery b { color: var(--text); }
+  .add-btn { margin-top: auto; font-size: 13px; font-weight: 500; padding: 8px 10px; border-radius: 18px; background: linear-gradient(to bottom, var(--yellow), var(--yellow-2)); border: 1px solid #a88734; cursor: pointer; }
+  .add-btn:hover { background: linear-gradient(to bottom, #f7dc6f, #f0c14b); }
+  .add-btn.added { background: #cdf0d4; border-color: #3a8a4a; color: #0c5b23; font-weight: 700; }
 
-  /* ── Footer ── */
-  footer { border-top: 1px solid var(--line); margin-top: 56px; }
-  .footer-inner { max-width: 1120px; margin: 0 auto; padding: 44px 24px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 32px; }
-  .footer-inner h4 { font-size: 13px; color: var(--text-3); text-transform: uppercase; letter-spacing: .5px; margin: 0 0 14px; }
+  /* ── Reviews ── */
+  .testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .tcard { border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+  .tcard .s { color: var(--orange-2); font-size: 14px; margin-bottom: 8px; display: block; }
+  .tcard .vp { font-size: 11px; color: var(--good); font-weight: 700; margin-bottom: 6px; }
+  .tcard p { color: var(--text); font-size: 13.5px; line-height: 1.55; margin: 0 0 10px; }
+  .tcard .who { font-size: 12px; color: var(--text-2); }
+
+  /* ── Back to top + footer ── */
+  .back-top { background: var(--navy-3); color: #fff; text-align: center; padding: 16px; font-size: 13px; cursor: pointer; margin-top: 32px; }
+  .back-top:hover { background: #41566d; }
+  footer { background: var(--navy-2); color: #ddd; }
+  .footer-inner { max-width: 1500px; margin: 0 auto; padding: 40px 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .footer-inner h4 { font-size: 14px; font-weight: 700; color: #fff; margin: 0 0 12px; }
   .footer-inner ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
-  .footer-inner ul a { font-size: 13.5px; color: var(--text-2); }
-  .footer-inner ul a:hover { color: var(--text); }
-  .newsletter { display: flex; gap: 8px; margin-top: 10px; }
-  .newsletter input { flex: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; color: var(--text); font-size: 13px; }
-  .foot-bottom { border-top: 1px solid var(--line); padding: 18px 24px; max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-3); flex-wrap: wrap; gap: 10px; }
+  .footer-inner ul a { font-size: 13px; color: #ddd; }
+  .footer-inner ul a:hover { text-decoration: underline; }
+  .foot-bottom { border-top: 1px solid #3a4553; padding: 20px 24px; text-align: center; font-size: 12.5px; color: #ccc; }
+  .foot-logo { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 14px; }
+  .foot-logo span { color: var(--orange); }
 
-  @media (max-width: 760px) {
-    .hero { grid-template-columns: 1fr; }
-    .hero-art { height: 220px; order: -1; }
-    nav.links { display: none; }
-    .trust { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 900px) {
+    .cards-row { grid-template-columns: 1fr 1fr; margin-top: -40px; }
+    .deliver, .navbar .nav-link:not(.all) { display: none; }
     .testimonials { grid-template-columns: 1fr; }
     .footer-inner { grid-template-columns: 1fr 1fr; }
   }
@@ -111,174 +140,263 @@
 </head>
 <body>
 
-<div class="announce">🏷️ Season sale — 20% off all hiking gear, this week only</div>
-
-<header class="nav">
-  <div class="nav-inner">
-    <a class="logo" href="#"><span class="mark">⛰</span> Trailhead Outfitters</a>
-    <nav class="links">
-      <a href="#shop">Shop</a>
-      <a href="#about">About</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="nav-right">
-      <span class="status-pill"><span class="dot"></span> All systems normal</span>
-      <div class="cart-btn" id="cartBtn">🛒<span class="cart-count" id="cartCount">0</span></div>
-    </div>
+<header class="topbar">
+  <a class="tb-item logo">Market<span>ly</span></a>
+  <div class="tb-item deliver">
+    <span>📍</span>
+    <div><div class="small">Deliver to</div><div class="main">Your Address</div></div>
+  </div>
+  <div class="searchbar">
+    <select><option>All</option><option>Backpacks</option><option>Apparel</option><option>Camp gear</option><option>Electronics</option></select>
+    <input type="text" placeholder="Search Marketly" />
+    <button aria-label="Search">🔍</button>
+  </div>
+  <div class="tb-item account">
+    <div><div class="small">Hello, sign in</div><div class="main">Account &amp; Lists</div></div>
+  </div>
+  <div class="tb-item account">
+    <div><div class="small">Returns</div><div class="main">&amp; Orders</div></div>
+  </div>
+  <div class="tb-item cart-item" id="cartBtn">
+    <span class="cart-count" id="cartCount">0</span>
+    <span style="font-size:26px;">🛒</span>
+    <span class="cart-label">Cart</span>
   </div>
 </header>
 
-<section class="hero">
-  <div>
-    <h1>Gear built for the <span>next trail</span>, not the showroom.</h1>
-    <p>Lightweight packs, weatherproof shells, and camp essentials — tested outdoors, not in a lab. Free shipping over $50, and every order ships same day.</p>
-    <div class="hero-ctas">
-      <button class="btn btn-primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop new arrivals</button>
-      <a href="#about"><button class="btn btn-ghost">Our story</button></a>
+<nav class="navbar">
+  <span class="nav-link all">☰ All</span>
+  <span class="nav-link">Today's Deals</span>
+  <span class="nav-link">Customer Service</span>
+  <span class="nav-link">Backpacks</span>
+  <span class="nav-link">Apparel</span>
+  <span class="nav-link">Camp Gear</span>
+  <span class="nav-link">Hydration</span>
+  <span class="nav-link">Footwear</span>
+  <span class="nav-link deal">🟢 All systems normal</span>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-banner">
+      <div>
+        <h1>Gear up for less.</h1>
+        <p>Deals on backpacks, camp gear &amp; more — this week only.</p>
+      </div>
     </div>
-    <div class="hero-stats">
-      <div><b>42</b><span>items in stock</span></div>
-      <div><b>4.8★</b><span>avg. rating</span></div>
-      <div><b>12k+</b><span>orders shipped</span></div>
+    <div class="hero-dots"><span></span><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="cards-row">
+    <div class="mini-card">
+      <h3>Shop camp gear</h3>
+      <div class="thumbs">
+        <div class="thumb" style="background:#eef2f3;">⛺</div>
+        <div class="thumb" style="background:#f3efe8;">🏮</div>
+        <div class="thumb" style="background:#eef2f3;">🔋</div>
+        <div class="thumb" style="background:#f3efe8;">🧭</div>
+      </div>
+      <a class="more" href="#shop">See more →</a>
+    </div>
+    <div class="mini-card">
+      <h3>Backpacks &amp; bags</h3>
+      <div class="thumbs">
+        <div class="thumb" style="background:#eef2f3;">🎒</div>
+        <div class="thumb" style="background:#f3efe8;">👝</div>
+        <div class="thumb" style="background:#eef2f3;">🧳</div>
+        <div class="thumb" style="background:#f3efe8;">🎒</div>
+      </div>
+      <a class="more" href="#shop">See more →</a>
+    </div>
+    <div class="mini-card">
+      <h3>Apparel for the trail</h3>
+      <div class="thumbs">
+        <div class="thumb" style="background:#eef2f3;">🧥</div>
+        <div class="thumb" style="background:#f3efe8;">🧢</div>
+        <div class="thumb" style="background:#eef2f3;">🥾</div>
+        <div class="thumb" style="background:#f3efe8;">🧤</div>
+      </div>
+      <a class="more" href="#shop">See more →</a>
+    </div>
+    <div class="mini-card">
+      <h3>Top rated this week</h3>
+      <div class="thumbs">
+        <div class="thumb" style="background:#eef2f3;">⭐</div>
+        <div class="thumb" style="background:#f3efe8;">🧴</div>
+        <div class="thumb" style="background:#eef2f3;">🥤</div>
+        <div class="thumb" style="background:#f3efe8;">🏕️</div>
+      </div>
+      <a class="more" href="#shop">See more →</a>
     </div>
   </div>
-  <div class="hero-art">
-    <div class="blob" style="width:160px;height:160px;background:#3ddc84;top:30px;left:30px;opacity:.18;"></div>
-    <div class="blob" style="width:120px;height:120px;background:#ffb547;bottom:30px;right:40px;opacity:.15;"></div>
-    <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:96px;">🏕️</div>
+</div>
+
+<section class="section">
+  <div class="section-card">
+    <div class="section-head"><h2>Today's deals</h2><a href="#">See all deals →</a></div>
+    <div class="deal-grid" id="dealGrid"></div>
   </div>
 </section>
 
-<div class="trust">
-  <div class="trust-item"><span class="ico">🚚</span> Free shipping over $50</div>
-  <div class="trust-item"><span class="ico">🔒</span> Secure checkout</div>
-  <div class="trust-item"><span class="ico">↩️</span> 30-day easy returns</div>
-  <div class="trust-item"><span class="ico">💬</span> 24/7 support</div>
-</div>
-
 <section class="section" id="shop">
-  <div class="section-head">
-    <h2>New arrivals</h2>
-    <a href="#">View all 42 items →</a>
+  <div class="section-card">
+    <div class="section-head"><h2>Picked for you</h2><a href="#">View all 42 items →</a></div>
+    <div class="pills">
+      <span class="pill active">All</span>
+      <span class="pill">Backpacks</span>
+      <span class="pill">Apparel</span>
+      <span class="pill">Camp gear</span>
+      <span class="pill">Hydration</span>
+      <span class="pill">Footwear</span>
+    </div>
+    <div class="grid" id="productGrid"></div>
   </div>
-  <div class="pills">
-    <span class="pill active">All</span>
-    <span class="pill">Backpacks</span>
-    <span class="pill">Apparel</span>
-    <span class="pill">Camp gear</span>
-    <span class="pill">Hydration</span>
-    <span class="pill">Footwear</span>
-  </div>
-  <div class="grid" id="productGrid"></div>
 </section>
 
 <section class="section" id="reviews">
-  <div class="section-head"><h2>What customers say</h2></div>
-  <div class="testimonials">
-    <div class="tcard">
-      <div class="stars">★★★★★</div>
-      <p>"Used the Trek Backpack on a 4-day trail — kept everything dry through a storm. Zippers still feel brand new."</p>
-      <div class="who"><div class="avatar">RK</div> Riya K. · Verified buyer</div>
-    </div>
-    <div class="tcard">
-      <div class="stars">★★★★★</div>
-      <p>"The insulated bottle genuinely kept water cold for two full days at altitude. Didn't expect that."</p>
-      <div class="who"><div class="avatar">AM</div> Arjun M. · Verified buyer</div>
-    </div>
-    <div class="tcard">
-      <div class="stars">★★★★☆</div>
-      <p>"Camp lantern is bright and the battery lasts three nights of normal use. Wish it was a bit lighter."</p>
-      <div class="who"><div class="avatar">SP</div> Sana P. · Verified buyer</div>
+  <div class="section-card">
+    <div class="section-head"><h2>Customer reviews</h2></div>
+    <div class="testimonials">
+      <div class="tcard">
+        <span class="s">★★★★★</span>
+        <div class="vp">✓ Verified Purchase</div>
+        <p>"Used the Trek Backpack on a 4-day trail — kept everything dry through a storm. Zippers still feel brand new."</p>
+        <div class="who">Riya K. — Reviewed in the Himalayas</div>
+      </div>
+      <div class="tcard">
+        <span class="s">★★★★★</span>
+        <div class="vp">✓ Verified Purchase</div>
+        <p>"The insulated bottle genuinely kept water cold for two full days at altitude. Didn't expect that."</p>
+        <div class="who">Arjun M. — Reviewed after a weekend trip</div>
+      </div>
+      <div class="tcard">
+        <span class="s">★★★★☆</span>
+        <div class="vp">✓ Verified Purchase</div>
+        <p>"Camp lantern is bright and the battery lasts three nights of normal use. Wish it was a bit lighter."</p>
+        <div class="who">Sana P. — Reviewed last month</div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="about">
-  <div class="section-head"><h2>About Trailhead</h2></div>
-  <p style="color:var(--text-2); max-width:640px; line-height:1.7; font-size:14.5px;">
-    Trailhead Outfitters is the demo storefront for <b style="color:var(--text)">Proof Sentinel</b> —
-    an autonomous ops agent that watches this exact app in production, catches
-    incidents (a memory leak, a traffic spike, a slow dependency, a bad deploy),
-    proves a fix on a disposable copy before touching anything live, and only
-    then applies it. Everything you click here is a real, running Flask app —
-    not a mockup screenshot.
-  </p>
+<section class="section" id="about" style="margin-bottom: 20px;">
+  <div class="section-card">
+    <div class="section-head"><h2>About this store</h2></div>
+    <p style="color:var(--text-2); max-width:700px; line-height:1.7; font-size:13.5px;">
+      Marketly is the demo storefront for <b style="color:var(--text)">Proof Sentinel</b> —
+      an autonomous ops agent that watches this exact app in production, catches
+      incidents (a memory leak, a traffic spike, a slow dependency, a bad deploy),
+      proves a fix on a disposable copy before touching anything live, and only
+      then applies it. Everything on this page is served by a real, running
+      Flask app — not a mockup screenshot.
+    </p>
+  </div>
 </section>
+
+<div class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</div>
 
 <footer>
   <div class="footer-inner">
     <div>
-      <h4>Trailhead Outfitters</h4>
-      <p style="color:var(--text-2); font-size:13px; line-height:1.6; max-width:260px;">Gear for people who'd rather be outside. Sign up for restock alerts and trail guides.</p>
-      <div class="newsletter">
-        <input type="email" placeholder="you@example.com" />
-        <button class="btn btn-primary" style="padding:10px 16px;">Join</button>
-      </div>
-    </div>
-    <div>
-      <h4>Shop</h4>
-      <ul><a href="#shop">Backpacks</a><a href="#shop">Apparel</a><a href="#shop">Camp gear</a><a href="#shop">Hydration</a></ul>
-    </div>
-    <div>
-      <h4>Help</h4>
-      <ul><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Size guide</a><a href="#contact">Contact us</a></ul>
-    </div>
-    <div id="contact">
-      <h4>Status</h4>
+      <div class="foot-logo">Market<span>ly</span></div>
       <ul>
-        <li class="status-pill" style="width:fit-content;"><span class="dot"></span> All systems normal</li>
-        <li style="color:var(--text-3); font-size:12.5px; margin-top:4px;">Monitored live by Proof Sentinel</li>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press releases</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Make money with us</h4>
+      <ul>
+        <li><a href="#">Sell on Marketly</a></li>
+        <li><a href="#">Become an affiliate</a></li>
+        <li><a href="#">Advertise your products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Payment products</h4>
+      <ul>
+        <li><a href="#">Business card</a></li>
+        <li><a href="#">Shop with points</a></li>
+        <li><a href="#">Reload your balance</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Let us help you</h4>
+      <ul>
+        <li><a href="#">Your account</a></li>
+        <li><a href="#">Returns &amp; replacements</a></li>
+        <li><a href="#contact">Help</a></li>
       </ul>
     </div>
   </div>
-  <div class="foot-bottom">
-    <span>© 2026 Trailhead Outfitters — a Proof Sentinel demo target</span>
-    <span>Built with Flask · served from shop-app</span>
-  </div>
+  <div class="foot-bottom">© 2026 Marketly — a Proof Sentinel demo target · Built with Flask · served from shop-app</div>
 </footer>
 
 <script>
   const PRODUCTS = [
-    { icon: "🧥", name: "Trail Runner Jacket", desc: "Lightweight, packable, wind-resistant", price: 68, old: 85, badge: "SALE", cat: "Apparel" },
-    { icon: "🧴", name: "Insulated Bottle 750ml", desc: "Keeps cold 24h, hot 12h", price: 24, cat: "Hydration" },
-    { icon: "🎒", name: "Trek Backpack 28L", desc: "Weatherproof shell, hip-belt pockets", price: 89, badge: "BESTSELLER", cat: "Backpacks" },
-    { icon: "🏮", name: "Camp Lantern", desc: "USB rechargeable, 3-night battery", price: 19, cat: "Camp gear" },
-    { icon: "🥾", name: "All-Terrain Boots", desc: "Grippy sole, ankle support", price: 112, old: 140, badge: "SALE", cat: "Footwear" },
-    { icon: "⛺", name: "2-Person Tent", desc: "Sets up in under 3 minutes", price: 149, cat: "Camp gear" },
-    { icon: "🧢", name: "UV Trail Cap", desc: "Breathable mesh, adjustable", price: 16, cat: "Apparel" },
-    { icon: "🔋", name: "Solar Power Bank", desc: "10,000mAh, charges in daylight", price: 34, cat: "Camp gear" },
+    { icon: "🧥", name: "Trail Runner Jacket — Lightweight, Packable, Wind-Resistant Shell for Hiking", price: "68.00", was: "85.00", reviews: 412, stars: 5, prime: true, deliveryDate: "tomorrow" },
+    { icon: "🧴", name: "Insulated Water Bottle 750ml — Keeps Cold 24h, Hot 12h, Leak-Proof", price: "24.00", reviews: 1893, stars: 5, prime: true, deliveryDate: "tomorrow" },
+    { icon: "🎒", name: "Trek Backpack 28L — Weatherproof Shell, Hip-Belt Pockets, Laptop Sleeve", price: "89.00", reviews: 2745, stars: 4, prime: true, deliveryDate: "Thu" },
+    { icon: "🏮", name: "USB Rechargeable Camp Lantern — 3-Night Battery, Collapsible", price: "19.00", reviews: 956, stars: 5, prime: false, deliveryDate: "Fri" },
+    { icon: "🥾", name: "All-Terrain Hiking Boots — Grippy Sole, Ankle Support, Waterproof", price: "112.00", was: "140.00", reviews: 3120, stars: 4, prime: true, deliveryDate: "tomorrow" },
+    { icon: "⛺", name: "2-Person Backpacking Tent — Sets Up in Under 3 Minutes, 3-Season", price: "149.00", reviews: 677, stars: 5, prime: true, deliveryDate: "Thu" },
+    { icon: "🧢", name: "UV Trail Running Cap — Breathable Mesh, Adjustable Strap", price: "16.00", reviews: 288, stars: 4, prime: false, deliveryDate: "Fri" },
+    { icon: "🔋", name: "Solar Power Bank 10000mAh — Charges in Daylight, Dual USB", price: "34.00", reviews: 1502, stars: 5, prime: true, deliveryDate: "tomorrow" },
   ];
+
+  const DEALS = [
+    { icon: "🧥", off: 20, name: "Trail Runner Jacket", price: "68", was: "85" },
+    { icon: "🥾", off: 20, name: "All-Terrain Boots", price: "112", was: "140" },
+    { icon: "🎒", off: 15, name: "Trek Backpack 28L", price: "89", was: "105" },
+    { icon: "⛺", off: 10, name: "2-Person Tent", price: "149", was: "165" },
+    { icon: "🔋", off: 25, name: "Solar Power Bank", price: "34", was: "45" },
+  ];
+
+  function starStr(n) { return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); }
+
+  const dealGrid = document.getElementById("dealGrid");
+  DEALS.forEach((d) => {
+    const el = document.createElement("div");
+    el.className = "deal";
+    el.innerHTML = `
+      <div class="thumb" style="background:#f0f2f2;"><span class="deal-badge">-${d.off}%</span>${d.icon}</div>
+      <p class="title">${d.name}</p>
+      <div class="price-row">
+        <span class="price-off"><sup>$</sup>${d.price}</span>
+        <span class="price-was">$${d.was}</span>
+      </div>`;
+    dealGrid.appendChild(el);
+  });
 
   let cart = 0;
   const grid = document.getElementById("productGrid");
   const cartCount = document.getElementById("cartCount");
 
-  function stars(n) { return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); }
-
   PRODUCTS.forEach((p, i) => {
+    const [whole, frac] = p.price.split(".");
     const card = document.createElement("div");
     card.className = "card";
     card.innerHTML = `
-      <div class="thumb" style="background:linear-gradient(135deg, hsl(${i * 47 % 360} 35% 18%), hsl(${(i * 47 + 40) % 360} 35% 12%));">
-        ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+      <div class="thumb" style="background:linear-gradient(135deg, hsl(${i * 47 % 360} 25% 94%), hsl(${(i * 47 + 40) % 360} 25% 90%));">
+        ${p.was ? `<span class="badge">DEAL</span>` : ""}
         ${p.icon}
       </div>
-      <div class="body">
-        <h3>${p.name}</h3>
-        <div class="stars">${stars(4 + (i % 2))}</div>
-        <p class="desc">${p.desc}</p>
-        <div class="row">
-          <div class="price">${p.old ? `<span class="old">$${p.old}</span>` : ""}$${p.price}</div>
-          <button class="add-btn">Add</button>
-        </div>
-      </div>`;
+      <h3>${p.name}</h3>
+      <div class="stars"><span class="s">${starStr(p.stars)}</span><span class="n">${p.reviews.toLocaleString()}</span></div>
+      ${p.prime ? `<div class="prime"><b>✓ prime</b> Fast, free delivery</div>` : `<div class="prime">Standard delivery</div>`}
+      <div class="price-row"><span class="cur">$</span><span class="amt">${whole}</span><span class="frac">${frac}</span></div>
+      ${p.was ? `<div class="was">List: $${p.was}</div>` : ""}
+      <div class="delivery">Get it by <b>${p.deliveryDate}</b></div>
+      <button class="add-btn">Add to Cart</button>`;
     card.querySelector(".add-btn").addEventListener("click", (e) => {
       cart += 1;
       cartCount.textContent = cart;
-      e.target.textContent = "Added ✓";
-      e.target.classList.add("added");
-      setTimeout(() => { e.target.textContent = "Add"; e.target.classList.remove("added"); }, 1200);
+      const btn = e.target;
+      const old = btn.textContent;
+      btn.textContent = "Added ✓";
+      btn.classList.add("added");
+      setTimeout(() => { btn.textContent = old; btn.classList.remove("added"); }, 1200);
     });
     grid.appendChild(card);
   });
