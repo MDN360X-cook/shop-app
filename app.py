@@ -30,7 +30,7 @@ from flask_caching import Cache
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 
-from models import SEED_PRODUCTS, Product, db
+from models import SEED_CUSTOMERS, SEED_PRODUCTS, Customer, Product, db
 
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///:memory:"
@@ -43,6 +43,9 @@ with app.app_context():
     db.create_all()
     if not Product.query.first():
         db.session.bulk_insert_mappings(Product, SEED_PRODUCTS)
+        db.session.commit()
+    if not Customer.query.first():
+        db.session.bulk_insert_mappings(Customer, SEED_CUSTOMERS)
         db.session.commit()
 
 logging.basicConfig(level=logging.INFO)
@@ -142,6 +145,12 @@ def _track_request_end(exc=None):
 @cache.cached()
 def storefront():
     return render_template("storefront.html", shop="Proof Sentinel Demo Store", products=Product.query.all())
+
+
+@app.route("/customers")
+@cache.cached()
+def customers():
+    return jsonify([{"name": c.name, "email": c.email} for c in Customer.query.all()])
 
 
 @app.route("/health")
