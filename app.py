@@ -26,8 +26,13 @@ from collections import deque
 import psutil
 import requests
 from flask import Flask, jsonify
+from flask_caching import Cache
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 
 app = Flask(__name__)
+cache = Cache(app, config={"CACHE_TYPE": "SimpleCache", "CACHE_DEFAULT_TIMEOUT": 30})
+limiter = Limiter(get_remote_address, app=app, default_limits=["200 per minute"])
 process = psutil.Process(os.getpid())
 
 logging.basicConfig(level=logging.INFO)
@@ -124,6 +129,7 @@ def _track_request_end(exc=None):
 
 
 @app.route("/")
+@cache.cached()
 def storefront():
     return jsonify({"shop": "Proof Sentinel Demo Store", "items": 42})
 
@@ -161,6 +167,7 @@ def logs():
 
 
 @app.route("/load")
+@limiter.limit("60 per minute")
 def load():
     global error_count
     time.sleep(SIMULATED_WORK_SECONDS)  # fake "processing", so real concurrency causes real queuing
