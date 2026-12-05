@@ -1,0 +1,8 @@
+services:
+  shop-app:
+    build: .
+    ports:
+      - "5000:5000"
+    mem_limit: 150m
+    cpus: 0.5
+    restart: "no"
