@@ -61,7 +61,8 @@
   .mini-card { background: var(--card); border-radius: 4px; padding: 18px 18px 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
   .mini-card h3 { font-size: 17px; margin: 0 0 12px; }
   .mini-card .thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-  .mini-card .thumb { height: 86px; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  .mini-card .thumb { height: 86px; border-radius: 3px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .mini-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
   .mini-card a.more { font-size: 13px; color: var(--link); }
 
   /* ── Deals strip ── */
@@ -74,7 +75,8 @@
   .deal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
   .deal { border: 1px solid transparent; padding: 8px; border-radius: 4px; cursor: pointer; }
   .deal:hover { border-color: var(--line); }
-  .deal .thumb { height: 120px; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 46px; margin-bottom: 8px; position: relative; }
+  .deal .thumb { height: 120px; border-radius: 3px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; position: relative; overflow: hidden; }
+  .deal .thumb img { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
   .deal .deal-badge { position: absolute; top: 0; left: 0; background: var(--price); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 2px 0 8px 0; }
   .deal .title { font-size: 13px; line-height: 1.35; margin: 0 0 6px; max-height: 2.7em; overflow: hidden; }
   .deal .price-row { display: flex; align-items: baseline; gap: 6px; }
@@ -89,7 +91,8 @@
 
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px; display: flex; flex-direction: column; }
-  .card .thumb { height: 150px; display: flex; align-items: center; justify-content: center; font-size: 50px; border-radius: 4px; margin-bottom: 10px; position: relative; }
+  .card .thumb { height: 170px; display: flex; align-items: center; justify-content: center; border-radius: 4px; margin-bottom: 10px; position: relative; overflow: hidden; background: #fafafa; }
+  .card .thumb img { width: 100%; height: 100%; object-fit: contain; padding: 12px; }
   .card .badge { position: absolute; top: 8px; left: 8px; font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 3px; background: var(--good); color: #fff; }
   .card h3 { margin: 0 0 4px; font-size: 14px; font-weight: 400; line-height: 1.35; color: var(--link); cursor: pointer; }
   .card h3:hover { text-decoration: underline; color: #c45500; }
@@ -191,40 +194,40 @@
     <div class="mini-card">
       <h3>Shop camp gear</h3>
       <div class="thumbs">
-        <div class="thumb" style="background:#eef2f3;">⛺</div>
-        <div class="thumb" style="background:#f3efe8;">🏮</div>
-        <div class="thumb" style="background:#eef2f3;">🔋</div>
-        <div class="thumb" style="background:#f3efe8;">🧭</div>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=200&q=70&auto=format&fit=crop" alt="Tent" /></div>
+        <div class="thumb"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Enbrighten_LED_Camping_Lantern.jpg/330px-Enbrighten_LED_Camping_Lantern.jpg" alt="Lantern" /></div>
+        <div class="thumb"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Power_bank.JPG/330px-Power_bank.JPG" alt="Power bank" /></div>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=200&q=70&auto=format&fit=crop" alt="Bottle" /></div>
       </div>
       <a class="more" href="#shop">See more →</a>
     </div>
     <div class="mini-card">
       <h3>Backpacks &amp; bags</h3>
       <div class="thumbs">
-        <div class="thumb" style="background:#eef2f3;">🎒</div>
-        <div class="thumb" style="background:#f3efe8;">👝</div>
-        <div class="thumb" style="background:#eef2f3;">🧳</div>
-        <div class="thumb" style="background:#f3efe8;">🎒</div>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=200&q=70&auto=format&fit=crop" alt="Backpack" /></div>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=200&q=70&auto=format&fit=crop" alt="Backpack" /></div>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=200&q=70&auto=format&fit=crop" alt="Backpack" /></div>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=200&q=70&auto=format&fit=crop" alt="Backpack" /></div>
       </div>
       <a class="more" href="#shop">See more →</a>
     </div>
     <div class="mini-card">
       <h3>Apparel for the trail</h3>
       <div class="thumbs">
-        <div class="thumb" style="background:#eef2f3;">🧥</div>
-        <div class="thumb" style="background:#f3efe8;">🧢</div>
-        <div class="thumb" style="background:#eef2f3;">🥾</div>
-        <div class="thumb" style="background:#f3efe8;">🧤</div>
+        <div class="thumb"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Windbreaker_Jacket%2C_Hood_Outside_Transparency.png/330px-Windbreaker_Jacket%2C_Hood_Outside_Transparency.png" alt="Jacket" /></div>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1521369909029-2afed882baee?w=200&q=70&auto=format&fit=crop" alt="Cap" /></div>
+        <div class="thumb"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/These_Boots_Were_Made_for_Hiking_%284347791468%29.jpg/330px-These_Boots_Were_Made_for_Hiking_%284347791468%29.jpg" alt="Boots" /></div>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1521369909029-2afed882baee?w=200&q=70&auto=format&fit=crop" alt="Cap" /></div>
       </div>
       <a class="more" href="#shop">See more →</a>
     </div>
     <div class="mini-card">
       <h3>Top rated this week</h3>
       <div class="thumbs">
-        <div class="thumb" style="background:#eef2f3;">⭐</div>
-        <div class="thumb" style="background:#f3efe8;">🧴</div>
-        <div class="thumb" style="background:#eef2f3;">🥤</div>
-        <div class="thumb" style="background:#f3efe8;">🏕️</div>
+        <div class="thumb"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/These_Boots_Were_Made_for_Hiking_%284347791468%29.jpg/330px-These_Boots_Were_Made_for_Hiking_%284347791468%29.jpg" alt="Boots" /></div>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=200&q=70&auto=format&fit=crop" alt="Bottle" /></div>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=200&q=70&auto=format&fit=crop" alt="Tent" /></div>
+        <div class="thumb"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Power_bank.JPG/330px-Power_bank.JPG" alt="Power bank" /></div>
       </div>
       <a class="more" href="#shop">See more →</a>
     </div>
@@ -334,23 +337,34 @@
 </footer>
 
 <script>
+  const IMG = {
+    jacket: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Windbreaker_Jacket%2C_Hood_Outside_Transparency.png/330px-Windbreaker_Jacket%2C_Hood_Outside_Transparency.png",
+    bottle: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=400&q=80&auto=format&fit=crop",
+    backpack: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80&auto=format&fit=crop",
+    lantern: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Enbrighten_LED_Camping_Lantern.jpg/330px-Enbrighten_LED_Camping_Lantern.jpg",
+    boots: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/These_Boots_Were_Made_for_Hiking_%284347791468%29.jpg/330px-These_Boots_Were_Made_for_Hiking_%284347791468%29.jpg",
+    tent: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=400&q=80&auto=format&fit=crop",
+    cap: "https://images.unsplash.com/photo-1521369909029-2afed882baee?w=400&q=80&auto=format&fit=crop",
+    powerbank: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Power_bank.JPG/330px-Power_bank.JPG",
+  };
+
   const PRODUCTS = [
-    { icon: "🧥", name: "Trail Runner Jacket — Lightweight, Packable, Wind-Resistant Shell for Hiking", price: "68.00", was: "85.00", reviews: 412, stars: 5, prime: true, deliveryDate: "tomorrow" },
-    { icon: "🧴", name: "Insulated Water Bottle 750ml — Keeps Cold 24h, Hot 12h, Leak-Proof", price: "24.00", reviews: 1893, stars: 5, prime: true, deliveryDate: "tomorrow" },
-    { icon: "🎒", name: "Trek Backpack 28L — Weatherproof Shell, Hip-Belt Pockets, Laptop Sleeve", price: "89.00", reviews: 2745, stars: 4, prime: true, deliveryDate: "Thu" },
-    { icon: "🏮", name: "USB Rechargeable Camp Lantern — 3-Night Battery, Collapsible", price: "19.00", reviews: 956, stars: 5, prime: false, deliveryDate: "Fri" },
-    { icon: "🥾", name: "All-Terrain Hiking Boots — Grippy Sole, Ankle Support, Waterproof", price: "112.00", was: "140.00", reviews: 3120, stars: 4, prime: true, deliveryDate: "tomorrow" },
-    { icon: "⛺", name: "2-Person Backpacking Tent — Sets Up in Under 3 Minutes, 3-Season", price: "149.00", reviews: 677, stars: 5, prime: true, deliveryDate: "Thu" },
-    { icon: "🧢", name: "UV Trail Running Cap — Breathable Mesh, Adjustable Strap", price: "16.00", reviews: 288, stars: 4, prime: false, deliveryDate: "Fri" },
-    { icon: "🔋", name: "Solar Power Bank 10000mAh — Charges in Daylight, Dual USB", price: "34.00", reviews: 1502, stars: 5, prime: true, deliveryDate: "tomorrow" },
+    { img: IMG.jacket, name: "Trail Runner Jacket — Lightweight, Packable, Wind-Resistant Shell for Hiking", price: "68.00", was: "85.00", reviews: 412, stars: 5, prime: true, deliveryDate: "tomorrow" },
+    { img: IMG.bottle, name: "Insulated Water Bottle 750ml — Keeps Cold 24h, Hot 12h, Leak-Proof", price: "24.00", reviews: 1893, stars: 5, prime: true, deliveryDate: "tomorrow" },
+    { img: IMG.backpack, name: "Trek Backpack 28L — Weatherproof Shell, Hip-Belt Pockets, Laptop Sleeve", price: "89.00", reviews: 2745, stars: 4, prime: true, deliveryDate: "Thu" },
+    { img: IMG.lantern, name: "USB Rechargeable Camp Lantern — 3-Night Battery, Collapsible", price: "19.00", reviews: 956, stars: 5, prime: false, deliveryDate: "Fri" },
+    { img: IMG.boots, name: "All-Terrain Hiking Boots — Grippy Sole, Ankle Support, Waterproof", price: "112.00", was: "140.00", reviews: 3120, stars: 4, prime: true, deliveryDate: "tomorrow" },
+    { img: IMG.tent, name: "2-Person Backpacking Tent — Sets Up in Under 3 Minutes, 3-Season", price: "149.00", reviews: 677, stars: 5, prime: true, deliveryDate: "Thu" },
+    { img: IMG.cap, name: "UV Trail Running Cap — Breathable Mesh, Adjustable Strap", price: "16.00", reviews: 288, stars: 4, prime: false, deliveryDate: "Fri" },
+    { img: IMG.powerbank, name: "Solar Power Bank 10000mAh — Charges in Daylight, Dual USB", price: "34.00", reviews: 1502, stars: 5, prime: true, deliveryDate: "tomorrow" },
   ];
 
   const DEALS = [
-    { icon: "🧥", off: 20, name: "Trail Runner Jacket", price: "68", was: "85" },
-    { icon: "🥾", off: 20, name: "All-Terrain Boots", price: "112", was: "140" },
-    { icon: "🎒", off: 15, name: "Trek Backpack 28L", price: "89", was: "105" },
-    { icon: "⛺", off: 10, name: "2-Person Tent", price: "149", was: "165" },
-    { icon: "🔋", off: 25, name: "Solar Power Bank", price: "34", was: "45" },
+    { img: IMG.jacket, off: 20, name: "Trail Runner Jacket", price: "68", was: "85" },
+    { img: IMG.boots, off: 20, name: "All-Terrain Boots", price: "112", was: "140" },
+    { img: IMG.backpack, off: 15, name: "Trek Backpack 28L", price: "89", was: "105" },
+    { img: IMG.tent, off: 10, name: "2-Person Tent", price: "149", was: "165" },
+    { img: IMG.powerbank, off: 25, name: "Solar Power Bank", price: "34", was: "45" },
   ];
 
   function starStr(n) { return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); }
@@ -360,7 +374,7 @@
     const el = document.createElement("div");
     el.className = "deal";
     el.innerHTML = `
-      <div class="thumb" style="background:#f0f2f2;"><span class="deal-badge">-${d.off}%</span>${d.icon}</div>
+      <div class="thumb" style="background:#f0f2f2;"><span class="deal-badge">-${d.off}%</span><img src="${d.img}" alt="${d.name}" /></div>
       <p class="title">${d.name}</p>
       <div class="price-row">
         <span class="price-off"><sup>$</sup>${d.price}</span>
@@ -378,9 +392,9 @@
     const card = document.createElement("div");
     card.className = "card";
     card.innerHTML = `
-      <div class="thumb" style="background:linear-gradient(135deg, hsl(${i * 47 % 360} 25% 94%), hsl(${(i * 47 + 40) % 360} 25% 90%));">
+      <div class="thumb">
         ${p.was ? `<span class="badge">DEAL</span>` : ""}
-        ${p.icon}
+        <img src="${p.img}" alt="${p.name}" loading="lazy" />
       </div>
       <h3>${p.name}</h3>
       <div class="stars"><span class="s">${starStr(p.stars)}</span><span class="n">${p.reviews.toLocaleString()}</span></div>
