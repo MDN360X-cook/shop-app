@@ -7,7 +7,7 @@ bad-update "break" isn't a POST here at all — the brain deploys the
 v2-buggy container directly in place of Blue; see brain.py's break_scenario.
 
 Endpoints:
-  GET  /              - fake storefront
+  GET  /              - storefront (renders templates/storefront.html from the product catalog in models.py)
   GET  /health         - liveness check
   GET  /metrics         - latency/memory/cpu/error metrics for the watcher
   GET  /logs           - recent log lines for the watcher
@@ -25,15 +25,25 @@ from collections import deque
 
 import psutil
 import requests
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 from flask_caching import Cache
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 
+from models import SEED_PRODUCTS, Product, db
+
 app = Flask(__name__)
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///:memory:"
+db.init_app(app)
 cache = Cache(app, config={"CACHE_TYPE": "SimpleCache", "CACHE_DEFAULT_TIMEOUT": 30})
 limiter = Limiter(get_remote_address, app=app, default_limits=["200 per minute"])
 process = psutil.Process(os.getpid())
+
+with app.app_context():
+    db.create_all()
+    if not Product.query.first():
+        db.session.bulk_insert_mappings(Product, SEED_PRODUCTS)
+        db.session.commit()
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("shop-app")
@@ -131,7 +141,7 @@ def _track_request_end(exc=None):
 @app.route("/")
 @cache.cached()
 def storefront():
-    return jsonify({"shop": "Proof Sentinel Demo Store", "items": 42})
+    return render_template("storefront.html", shop="Proof Sentinel Demo Store", products=Product.query.all())
 
 
 @app.route("/health")

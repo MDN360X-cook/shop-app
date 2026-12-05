@@ -1,0 +1,8 @@
+<!doctype html>
+<title>{{ shop }}</title>
+<h1>{{ shop }}</h1>
+<ul>
+  {% for p in products %}
+  <li>{{ p.name }} — ${{ "%.2f"|format(p.price_cents / 100) }}</li>
+  {% endfor %}
+</ul>
