@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marketly — Proof Sentinel Demo Store</title>
-<meta name="description" content="Everything-store demo storefront used as the live target for Proof Sentinel.">
+<title>Marketly — Shadow Sentinel Demo Store</title>
+<meta name="description" content="Everything-store demo storefront used as the live target for Shadow Sentinel.">
 <style>
   :root {
     --navy: #131921; --navy-2: #232f3e; --navy-3: #37475a;
@@ -139,6 +139,11 @@
     .testimonials { grid-template-columns: 1fr; }
     .footer-inner { grid-template-columns: 1fr 1fr; }
   }
+
+  /* Live incident visualization — only active with ?sentinel=<brain tunnel url> in the page URL */
+  .leak-badge { position: absolute; left: 0; right: 0; bottom: 0; background: #dc2626; color: #fff; font-size: 11px; font-weight: 700; text-align: center; padding: 3px 4px; z-index: 2; }
+  .leak-grid { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 2px; padding: 2px; overflow: hidden; background: #fff; }
+  .leak-grid img { width: 30px; height: 30px; object-fit: cover; border-radius: 3px; }
 </style>
 </head>
 <body>
@@ -286,7 +291,7 @@
   <div class="section-card">
     <div class="section-head"><h2>About this store</h2></div>
     <p style="color:var(--text-2); max-width:700px; line-height:1.7; font-size:13.5px;">
-      Marketly is the demo storefront for <b style="color:var(--text)">Proof Sentinel</b> —
+      Marketly is the demo storefront for <b style="color:var(--text)">Shadow Sentinel</b> —
       an autonomous ops agent that watches this exact app in production, catches
       incidents (a memory leak, a traffic spike, a slow dependency, a bad deploy),
       proves a fix on a disposable copy before touching anything live, and only
@@ -333,7 +338,7 @@
       </ul>
     </div>
   </div>
-  <div class="foot-bottom">© 2026 Marketly — a Proof Sentinel demo target · Built with Flask · served from shop-app</div>
+  <div class="foot-bottom">© 2026 Marketly — a Shadow Sentinel demo target · Built with Flask · served from shop-app</div>
 </footer>
 
 <script>
@@ -392,7 +397,7 @@
     const card = document.createElement("div");
     card.className = "card";
     card.innerHTML = `
-      <div class="thumb">
+      <div class="thumb"${i === 0 ? ` id="leaky-thumb"` : ""}>
         ${p.was ? `<span class="badge">DEAL</span>` : ""}
         <img src="${p.img}" alt="${p.name}" loading="lazy" />
       </div>
@@ -418,6 +423,34 @@
   document.getElementById("cartBtn").addEventListener("click", () => {
     alert(cart === 0 ? "Your cart is empty." : `${cart} item${cart > 1 ? "s" : ""} in your cart. Checkout is disabled in this demo.`);
   });
+
+  // Live incident visualization: opt-in via ?sentinel=<brain's reachable URL> (e.g. the
+  // Cloudflare tunnel) in this page's own URL, so the deployed static page behaves exactly
+  // as before for every normal visitor and only polls the real backend when a judge/demo
+  // link explicitly asks it to. Shows the real, live "images" count from /metrics on the
+  // Trail Runner Jacket thumbnail — the same number the AI diagnosis and the Review sheet's
+  // before/after report are reading, not a separate fake animation.
+  (function liveLeakDemo() {
+    const api = new URLSearchParams(location.search).get("sentinel");
+    if (!api) return;
+    const base = api.replace(/\/+$/, "");
+    const thumb = document.getElementById("leaky-thumb");
+    if (!thumb) return;
+    const original = thumb.innerHTML;
+    const MAX_SHOWN = 60; // sanity cap so a long-running demo doesn't actually freeze the tab
+    async function poll() {
+      try {
+        const res = await fetch(base + "/metrics", { cache: "no-store" });
+        const m = await res.json();
+        const n = m.images || 0;
+        thumb.innerHTML = n <= 0 ? original : original +
+          `<div class="leak-grid">${Array.from({ length: Math.min(n, MAX_SHOWN) }, () => `<img src="${IMG.jacket}" />`).join("")}</div>` +
+          `<div class="leak-badge">⚠ gallery sync stuck — ${n} duplicate image${n === 1 ? "" : "s"}</div>`;
+      } catch (e) { /* tunnel unreachable right now — leave whatever is currently shown */ }
+      setTimeout(poll, 2000);
+    }
+    poll();
+  })();
 </script>
 </body>
 </html>
